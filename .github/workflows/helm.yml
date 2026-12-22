@@ -45,3 +45,6 @@ jobs:
 
       - name: Lint and render
         run: make helm-lint
+
+      - name: Check rendered RBAC and CRDs
+        run: hack/helm/test_render.sh

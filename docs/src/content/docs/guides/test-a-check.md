@@ -82,7 +82,8 @@ failed step before the check exits with 1.
 
 The mover UID for the restore and the source snapshot comes from the `mover-uid` annotation of the
 check, keyed by `sourcePVC` (`--uid KEY` prints it). Without a key, it is the first container's
-`runAsUser`. That is why every check must set `runAsUser` on its containers.
+`runAsUser`. That is why a check must set `runAsUser` on its containers. Only a check that runs as
+root, such as `pihole`, can leave it out.
 
 Environment variables: `TIMEOUT` (per wait, default 900 seconds) and `KEEP`.
 
