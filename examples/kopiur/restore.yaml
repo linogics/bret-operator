@@ -20,7 +20,7 @@ spec:
       backupRef:
         name: mysql-1
       storageClassName: csi-hostpath-sc
-      autoExpand:                        # Optional. Default: the source size.
+      autoExpand:                        # Optional. Default: source size plus 10 percent, at least 1Gi.
         percentage: 25
   restoreCheckRef:
     name: wordpress
