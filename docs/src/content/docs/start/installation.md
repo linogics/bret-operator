@@ -11,7 +11,7 @@ This page installs the bret CRDs and the manager. Install a backup tool first. S
 | Requirement | Version | Why |
 |---|---|---|
 | Kubernetes | 1.29 or newer | Native sidecars in checks (`initContainers` with `restartPolicy: Always`). |
-| Helm | 3.14 or newer (the release is tested with 3.22.1) | Installs the chart. |
+| Helm | 3.14 or newer (the release is tested with 4.3.1) | Installs the chart. |
 | CSI driver with snapshot support | any | `copyMethod: Snapshot` needs a `VolumeSnapshotClass`. |
 | Backup tool | Velero 1.18, VolSync 0.17, or Kopiur 0.11 | The operator drives its restore objects. |
 
@@ -56,6 +56,7 @@ The full table is in [charts/bret-operator/README.md](https://github.com/linogic
 
 | Value | Default | Change it when |
 |---|---|---|
+| `crds.enabled` | `true` | You install the CRDs separately (see below). |
 | `image.repository` | `ghcr.io/linogics/bret-operator` | You pull from the Docker Hub mirror `docker.io/linogics/bret-operator`. |
 | `image.tag` | chart `appVersion` | You pin a different image. |
 | `replicaCount` | `1` | Leader election keeps one active replica. More replicas only add standby. |
@@ -87,6 +88,22 @@ extraArgs:
 helm upgrade --install bret-operator oci://ghcr.io/linogics/charts/bret-operator \
   --version 0.1.0 -n bret-operator-system -f restore-values.yaml
 ```
+
+### Installing the CRDs separately
+
+The chart installs the CRDs by default. To manage them on their own, install the
+`bret-operator-crds` chart first and turn off the bundled copy. The manager does not work
+without the CRDs.
+
+```bash
+helm install bret-operator-crds oci://ghcr.io/linogics/charts/bret-operator-crds \
+  --version <version> -n bret-operator-system --create-namespace
+helm install bret-operator oci://ghcr.io/linogics/charts/bret-operator \
+  --version <version> -n bret-operator-system --set crds.enabled=false
+```
+
+Use the same version for both charts. Setting `crds.enabled=false` on an existing release does
+not delete the CRDs.
 
 ### Metrics scraping
 

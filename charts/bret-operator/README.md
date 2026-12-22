@@ -30,6 +30,7 @@ Kubernetes: `>=1.29.0-0`
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity for the manager pod. |
 | commonLabels | object | `{}` | Extra labels added to all resources and pods. |
+| crds.enabled | bool | `true` | Install the bundled CRDs. Set to false when you install the bret-operator-crds chart separately. |
 | extraArgs | list | `[]` | Extra command line arguments for the manager binary, for example `--zap-log-level=debug`. |
 | extraEnv | list | `[]` | Extra environment variables for the manager container. |
 | fullnameOverride | string | `""` | Override the full release name. |

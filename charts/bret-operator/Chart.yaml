@@ -23,6 +23,7 @@ dependencies:
   - name: bret-operator-crds
     version: 0.2.0
     repository: oci://ghcr.io/linogics/charts
+    condition: crds.enabled
 maintainers:
   - name: linogics
     url: https://github.com/linogics

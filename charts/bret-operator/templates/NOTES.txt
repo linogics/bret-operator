@@ -4,8 +4,13 @@ Check the manager:
   kubectl -n {{ .Release.Namespace }} get deploy,pods -l app.kubernetes.io/instance={{ .Release.Name }}
   kubectl -n {{ .Release.Namespace }} logs deploy/{{ include "bret-operator.fullname" . }}
 
+{{ if .Values.crds.enabled -}}
 CRDs installed: restores, restoretests, restorechecks (bret.linogics.io/v1alpha1).
 Helm installs CRDs once. It does not upgrade or delete them. See https://bret-operator.linogics.io/start/installation/
+{{- else -}}
+CRDs not installed (crds.enabled=false). The manager needs them. Install the bret-operator-crds chart separately.
+See https://bret-operator.linogics.io/start/installation/
+{{- end }}
 
 Next steps: https://bret-operator.linogics.io/start/quickstart/
 {{- if .Values.metrics.enabled }}
