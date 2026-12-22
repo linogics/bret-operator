@@ -13,8 +13,8 @@ Source, docs and issues: https://github.com/linogics/bret-operator
 
 | Tag      | Example | Moves with                    |
 |----------|---------|-------------------------------|
-| `X.Y.Z`  | `0.1.0` | never, pinned release          |
-| `X.Y`    | `0.1`   | latest patch of that minor     |
+| `X.Y.Z`  | `0.3.0` | never, pinned release          |
+| `X.Y`    | `0.3`   | latest patch of that minor     |
 | `X`      | `0`     | latest minor of that major     |
 | `latest` |         | latest stable release          |
 

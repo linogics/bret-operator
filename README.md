@@ -28,7 +28,7 @@ Everything is available on **[bret-operator.linogics.io](https://bret-operator.l
 
 ```bash
 helm install bret-operator oci://ghcr.io/linogics/charts/bret-operator \
-  --version 0.1.0 --namespace bret-operator-system --create-namespace
+  --version 0.3.0 --namespace bret-operator-system --create-namespace
 ```
 
 ## Develop

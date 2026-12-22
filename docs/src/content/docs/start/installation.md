@@ -34,7 +34,7 @@ The chart is published as an OCI artifact with each release:
 
 ```bash
 helm install bret-operator oci://ghcr.io/linogics/charts/bret-operator \
-  --version 0.1.0 \
+  --version 0.3.0 \
   --namespace bret-operator-system \
   --create-namespace
 ```
@@ -86,7 +86,7 @@ extraArgs:
 
 ```bash
 helm upgrade --install bret-operator oci://ghcr.io/linogics/charts/bret-operator \
-  --version 0.1.0 -n bret-operator-system -f restore-values.yaml
+  --version 0.3.0 -n bret-operator-system -f restore-values.yaml
 ```
 
 ### Installing the CRDs separately
@@ -97,9 +97,9 @@ without the CRDs.
 
 ```bash
 helm install bret-operator-crds oci://ghcr.io/linogics/charts/bret-operator-crds \
-  --version <version> -n bret-operator-system --create-namespace
+  --version 0.3.0 -n bret-operator-system --create-namespace
 helm install bret-operator oci://ghcr.io/linogics/charts/bret-operator \
-  --version <version> -n bret-operator-system --set crds.enabled=false
+  --version 0.3.0 -n bret-operator-system --set crds.enabled=false
 ```
 
 Use the same version for both charts. Setting `crds.enabled=false` on an existing release does
@@ -128,7 +128,7 @@ Each release attaches `install.yaml` to its GitHub release. It has the CRDs, RBA
 deployment, all in `bret-operator-system`:
 
 ```bash
-kubectl apply -f https://github.com/linogics/bret-operator/releases/download/v0.1.0/install.yaml
+kubectl apply -f https://github.com/linogics/bret-operator/releases/download/v0.3.0/install.yaml
 ```
 
 Plain manifests do not upgrade cleanly across versions. Prefer the Helm chart for upgrades.
@@ -144,11 +144,14 @@ apply CRDs (server-side) ─► helm upgrade
 ```
 
 ```bash
-kubectl apply --server-side -f https://github.com/linogics/bret-operator/releases/download/v0.1.0/install.yaml
-helm upgrade bret-operator oci://ghcr.io/linogics/charts/bret-operator --version 0.2.0 -n bret-operator-system
+helm show crds oci://ghcr.io/linogics/charts/bret-operator-crds --version 0.3.0 \
+  | kubectl apply --server-side --force-conflicts -f -
+helm upgrade bret-operator oci://ghcr.io/linogics/charts/bret-operator --version 0.3.0 -n bret-operator-system
 ```
 
 Server-side apply avoids the size limit on the `last-applied` annotation for large CRDs.
+`--force-conflicts` takes over the fields that Helm set when it first installed the CRDs. Do not
+apply `install.yaml` over a Helm install, because it would start a second manager.
 
 ## Uninstalling
 

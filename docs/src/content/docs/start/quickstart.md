@@ -29,7 +29,7 @@ You need:
 
 ```bash
 helm install bret-operator oci://ghcr.io/linogics/charts/bret-operator \
-  --version 0.1.0 \
+  --version 0.3.0 \
   --namespace bret-operator-system \
   --create-namespace \
   --set providers.kopiur.enabled=true \
