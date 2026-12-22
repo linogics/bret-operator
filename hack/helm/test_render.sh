@@ -51,7 +51,7 @@ cluster_role() {
 	docs '^kind: ClusterRole$' '-manager$'
 }
 
-helm dependency build "$chart" >/dev/null || fail 'helm dependency build'
+make -s helm-deps CHART_DIR="$chart" >/dev/null || fail 'make helm-deps'
 
 # Defaults with velero off: kopiur only, no velero or volsync rules.
 out=$(render --set providers.velero.enabled=false) || exit
