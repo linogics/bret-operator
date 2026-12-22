@@ -8,6 +8,7 @@ Apply the check: `kubectl apply -k checks/vaultwarden -n <namespace>`.
 
 PASS on kind, 2026-11-14/15: Kopiur round trip passed, and the negative test (broken canary)
 failed as expected. Harness: `hack/check-test/roundtrip.sh vaultwarden`.
+That run is older than the explicit UID 65534 on the check containers.
 
 ## Data kind and volumes
 
@@ -30,8 +31,8 @@ None.
 ## UIDs and securityContext
 
 - `data-perms` (busybox:1.37): image default
-- `sqlite-integrity` (python:3.12-slim-bookworm): image default
-- `app-start` (vaultwarden/server:1.32.0): image default
+- `sqlite-integrity` (python:3.12-slim-bookworm): uid 65534
+- `app-start` (vaultwarden/server:1.32.0): uid 65534
 
 ## Caveats and open issues
 
