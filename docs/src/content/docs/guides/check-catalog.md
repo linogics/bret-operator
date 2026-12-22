@@ -30,7 +30,7 @@ Images were checked against public registries where noted. A `TAG UNVERIFIED` ma
   your PVC names.
 - **Mount path = original mount path.** Restored volumes must mount at the path that the app used in
   production. For example: `/var/lib/postgresql/data` or `/data`. Absolute paths in the app config then
-  still resolve. The example uses `/restore`. This is not required.
+  still resolve.
 - **Canary contract.** Every data app must have a canary. The seeding job writes the canary before the
   backup. A canary is a row, file, doc or object. It holds a payload and its sha256. The check
   recomputes the hash on the restored data. This proves that the data is readable, not only present.
@@ -43,6 +43,6 @@ Images were checked against public registries where noted. A `TAG UNVERIFIED` ma
   `grafana-admin`, `n8n-secrets`). The operator or user must provision them with the source values.
   Encryption keys and admin passwords must match the source. If they do not match, the check fails for
   a reason that is unrelated to the backup.
-- **Pod security.** The per-container `securityContext` sets the UID of each image: postgres 999,
-  mysql 999, nextcloud and wordpress 33, grafana 472, prometheus 65534. Others use 1000 or the image
-  default.
+- **Pod security.** The per-container `securityContext` sets the UID of each image: postgres, mysql,
+  mariadb, mongodb, redis and rabbitmq 999, nextcloud and wordpress 33, grafana 472, prometheus 65534.
+  Others use 1000 or the image default.

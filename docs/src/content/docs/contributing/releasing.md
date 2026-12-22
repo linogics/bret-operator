@@ -13,13 +13,13 @@ The workflow publishes three kinds of artifact. All of them have the same versio
 | Plain manifests `install.yaml` and both chart `.tgz` files | GitHub release `v<version>` |
 
 Both registries get the same image digest and tags: `<version>`, `<major>.<minor>`, `<major>` and
-`latest`. Pre-releases get `<version>` only. Version 0.x releases get no `<major>` tag. Charts and
+`latest`. Pre-releases get `<version>` only. Charts and
 manifests point at GHCR. Docker Hub is a mirror and holds no charts, because a chart named
 `bret-operator` would share the image repository there.
 
 The workflow needs the repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub
-personal access token with Read & Write scope). Docker Hub tokens can expire. An expired token fails
-the whole release, so renew it before it runs out.
+personal access token with Read, Write and Delete scope). Docker Hub tokens can expire. An expired
+token fails the whole release, so renew it before it runs out.
 
 ## Before you tag
 
@@ -36,8 +36,8 @@ the whole release, so renew it before it runs out.
 ```bash
 git switch main
 git pull --ff-only
-git tag -a v0.1.0 -m "release v0.1.0"
-git push origin v0.1.0
+git tag -a v0.3.0 -m "release v0.3.0"
+git push origin v0.3.0
 ```
 
 The version in the tag is used for the image tag, the chart version, the chart `appVersion`
@@ -58,9 +58,9 @@ job overrides it at package time, and pins the `bret-operator-crds` dependency t
 ## Check the release
 
 ```bash
-docker buildx imagetools inspect ghcr.io/linogics/bret-operator:0.1.0
-helm pull oci://ghcr.io/linogics/charts/bret-operator --version 0.1.0
-helm install bret-operator oci://ghcr.io/linogics/charts/bret-operator --version 0.1.0 \
+docker buildx imagetools inspect ghcr.io/linogics/bret-operator:0.3.0
+helm pull oci://ghcr.io/linogics/charts/bret-operator --version 0.3.0
+helm install bret-operator oci://ghcr.io/linogics/charts/bret-operator --version 0.3.0 \
   --namespace bret-operator-system --create-namespace --dry-run
 ```
 
@@ -72,5 +72,5 @@ but it breaks anyone who already pulled the image.
 
 ## Secrets and permissions
 
-The workflow uses `GITHUB_TOKEN` with `contents: write` and `packages: write`. It needs no other
-secret. The repository must allow Actions to write packages.
+The workflow uses `GITHUB_TOKEN` with `contents: write` and `packages: write`. It also needs the two
+Docker Hub secrets above. The repository must allow Actions to write packages.

@@ -20,7 +20,7 @@ The SHA-256 of the canary file matches the stored hash.
 
 ## Canary
 
-checks/wordpress/restorecheck.yaml. The volume is restored to /data. The check recomputes the
+The volume is restored to /data. The check recomputes the
 SHA-256 of the canary file. Canary contract: /data/canary.txt holds the payload. /data/canary.sha256
 holds its hash.
 
