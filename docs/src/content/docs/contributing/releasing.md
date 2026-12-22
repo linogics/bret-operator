@@ -41,8 +41,8 @@ git push origin v0.1.0
 ```
 
 The version in the tag is used for the image tag, the chart version, the chart `appVersion`
-and the GitHub release title. The charts' `Chart.yaml` keeps its own `0.1.0` in git. The release
-job overrides it at package time.
+and the GitHub release title. The charts' `Chart.yaml` keeps its own `0.2.0` in git. The release
+job overrides it at package time, and pins the `bret-operator-crds` dependency to the same version.
 
 ## What the workflow does
 

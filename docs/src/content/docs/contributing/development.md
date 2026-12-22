@@ -9,7 +9,7 @@ description: Build, test, lint, generate docs and the local kind setup.
 |---|---|---|
 | Go | 1.27.4 or newer (see `go.mod`) | build, tests |
 | kubectl | matching your cluster | cluster work |
-| Helm | 3.22.1 (CI pins this) | chart lint and package |
+| Helm | 4.3.1 (CI pins this) | chart lint and package |
 | Docker or nerdctl | any | image build, kind |
 | kind | v0.33 or newer | local clusters |
 | Python 3 with PyYAML | 3.10 or newer | check harness |

@@ -1,5 +1,9 @@
 # Default values for bret-operator.
 
+crds:
+  # -- Install the bundled CRDs. Set to false when you install the bret-operator-crds chart separately.
+  enabled: true
+
 # -- Number of manager replicas. Leader election keeps one replica active.
 replicaCount: 1
 

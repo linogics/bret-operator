@@ -255,8 +255,10 @@ helm-sync: manifests ## Copy CRDs and RBAC rules from config/ into the Helm char
 	python3 hack/helm/sync_rbac.py config/rbac $(CHART_DIR)/templates
 
 .PHONY: helm-deps
-helm-deps: ## Build the chart dependencies (bundles bret-operator-crds into the operator chart).
-	helm dependency build $(CHART_DIR)
+helm-deps: ## Bundle the local bret-operator-crds chart into the operator chart.
+	mkdir -p $(CHART_DIR)/charts
+	rm -f $(CHART_DIR)/charts/*.tgz
+	helm package $(CRDS_CHART_DIR) --destination $(CHART_DIR)/charts
 
 .PHONY: helm-lint
 helm-lint: helm-sync helm-deps ## Lint both charts and render the operator chart with default values.
@@ -264,11 +266,17 @@ helm-lint: helm-sync helm-deps ## Lint both charts and render the operator chart
 	helm lint $(CHART_DIR) --strict
 	helm template bret $(CHART_DIR) >/dev/null
 
+# Packages a copy, so the dependency pin can follow VERSION without touching the source chart.
 .PHONY: helm-package
 helm-package: helm-lint ## Package both charts into dist/ with VERSION as chart and app version.
 	mkdir -p dist
 	helm package $(CRDS_CHART_DIR) --destination dist --version $(VERSION) --app-version $(VERSION)
-	helm package $(CHART_DIR) --destination dist --version $(VERSION) --app-version $(VERSION)
+	rm -rf dist/bret-operator
+	cp -r $(CHART_DIR) dist/bret-operator
+	rm -f dist/bret-operator/charts/*.tgz
+	cp dist/bret-operator-crds-$(VERSION).tgz dist/bret-operator/charts/
+	sed -i '/name: bret-operator-crds/,/repository:/ s/version: .*/version: $(VERSION)/' dist/bret-operator/Chart.yaml
+	helm package dist/bret-operator --destination dist --version $(VERSION) --app-version $(VERSION)
 
 ##@ Dependencies
 

@@ -51,7 +51,18 @@ cluster_role() {
 	docs '^kind: ClusterRole$' '-manager$'
 }
 
-helm dependency build "$chart" >/dev/null || fail 'helm dependency build'
+make -s helm-deps CHART_DIR="$chart" >/dev/null || fail 'make helm-deps'
+
+# Bundled CRDs follow crds.enabled.
+out=$(render --include-crds) || exit
+
+n=$(grep -c '^kind: CustomResourceDefinition$' <<<"$out")
+((n == 3)) || fail "expected 3 CRDs by default, got $n"
+
+out=$(render --include-crds --set crds.enabled=false) || exit
+
+grep -q '^kind: CustomResourceDefinition$' <<<"$out" \
+	&& fail 'CRDs rendered with crds.enabled=false'
 
 # Defaults with velero off: kopiur only, no velero or volsync rules.
 out=$(render --set providers.velero.enabled=false) || exit
