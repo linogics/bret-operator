@@ -32,7 +32,7 @@ None.
 
 ## Caveats and open issues
 
-- TAG OK (mongo:7.0 probed). `mongosh` presence in the image NOT confirmed. Replica-set DBs are not
+- TAG OK (mongo:7.0 probed). The image contains `mongosh`. Replica-set DBs are not
   covered.
 - The check reads the DB's own structure (`pg_amcheck`, `mysqlcheck`, `validate`) and the canary
   row. A physical copy taken while the DB runs is recovered by crash recovery. That recovery is part
