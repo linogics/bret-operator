@@ -136,7 +136,7 @@ insufficient: InsufficientCapacity {
   width: 240
   height: 80
 }
-resolved: "status.resolvedSize\n(resolved once)" {
+resolved: "status.resolvedSizes\n(resolved once per source)" {
   top: 880
   left: 0
   width: 400
@@ -158,7 +158,7 @@ Two more failures are reported as reasons on the `Restore`. Both end it as `Fail
 created:
 
 - `SizeUnknown`: the source size is unknown and `size` is not set. It is also set for a
-  running `Restore` from an older operator version that has no `status.resolvedSize`.
+  running `Restore` from an older operator version that has no `status.resolvedSizes`.
 - `InsufficientCapacity`: `size`, or the `autoExpand` result, is smaller than the source
   size.
 
