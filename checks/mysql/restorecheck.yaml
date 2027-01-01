@@ -43,12 +43,16 @@ spec:
           fi
 
           # Table-level CHECK TABLE across all user databases. The 8.4 image has no mysqlcheck.
-          sql="select group_concat(concat('\`', table_schema, '\`.\`', table_name, '\`') separator ', ')"
+          # The default group_concat limit of 1024 bytes cuts off long table lists.
+          sql="set session group_concat_max_len = 16777216;"
+          sql="$sql select group_concat(concat('\`', table_schema, '\`.\`', table_name, '\`') separator ', ')"
           sql="$sql from information_schema.tables"
           sql="$sql where table_schema not in ('mysql', 'information_schema', 'performance_schema', 'sys')"
           tables=$(mysql -u root -S "$sock" -N -e "$sql")
           if [ "$tables" != NULL ]; then
-            if mysql -u root -S "$sock" -N -e "check table $tables" | grep -iv 'status.*OK'; then
+            # Sent on stdin, a long list exceeds the argument limit. An SQL error ends the script.
+            result=$(echo "check table $tables;" | mysql -u root -S "$sock" -N)
+            if echo "$result" | grep -iv 'status.*OK'; then
               echo "CHECK TABLE reported a problem" >&2
               exit 1
             fi
